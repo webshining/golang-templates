@@ -6,13 +6,18 @@ import (
 )
 
 type users struct {
-	router   *fiber.App
 	database *gorm.DB
 }
 
-func New(database *gorm.DB) *users {
-	return &users{
-		router:   fiber.New(),
+func New(router fiber.Router, database *gorm.DB) *users {
+	r := router.Group("/users")
+
+	users := &users{
 		database: database,
 	}
+
+	router.Use(users.sessionMiddleware())
+	r.Post("/register", users.registerHandler)
+
+	return users
 }

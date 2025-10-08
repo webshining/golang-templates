@@ -8,4 +8,6 @@ type User struct {
 	Password string
 
 	Todos []Todo
+
+	Sessions []Session
 }

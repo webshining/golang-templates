@@ -1,11 +1,11 @@
 package main
 
 import (
-	"bot/internal/api"
 	"bot/internal/config"
 	"bot/internal/database"
 	"bot/internal/database/models"
 	"bot/internal/logger"
+	"bot/internal/todos"
 	"bot/internal/users"
 	"fmt"
 
@@ -17,13 +17,13 @@ func main() {
 	config := config.MustLoad(logger)
 
 	database := database.MustConnect(config.Database, logger)
-	database.AutoMigrate(&models.User{}, &models.Todo{})
+	database.AutoMigrate(&models.User{}, &models.Todo{}, &models.Session{}, &models.Log{})
 
 	app := fiber.New()
 
-	api := api.New(app, config.Server, logger)
-	users := users.New(database)
-	api.RegisterRouter(users)
+	api := app.Group("/api")
+	users.New(api, database)
+	todos.New(api, database)
 
 	app.Listen(fmt.Sprintf("%s:%d", config.Server.Host, config.Server.Port))
 }
