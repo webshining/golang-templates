@@ -10,6 +10,7 @@ import (
 	"fmt"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v2/middleware/encryptcookie"
 )
 
 func main() {
@@ -20,6 +21,9 @@ func main() {
 	database.AutoMigrate(&models.User{}, &models.Todo{}, &models.Session{}, &models.Log{})
 
 	app := fiber.New()
+	app.Use(encryptcookie.New(encryptcookie.Config{
+		Key: config.Server.Secret,
+	}))
 
 	api := app.Group("/api")
 	users.New(api, database)

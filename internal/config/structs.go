@@ -11,6 +11,7 @@ type DatabaseConfig struct {
 }
 
 type ServerConfig struct {
-	Port int
-	Host string
+	Port   int
+	Host   string
+	Secret string
 }

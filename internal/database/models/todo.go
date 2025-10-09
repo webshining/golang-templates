@@ -5,6 +5,7 @@ import "gorm.io/gorm"
 type Todo struct {
 	*gorm.Model
 	Text string
+	Done bool `gorm:"default:false"`
 
 	UserID uint
 }
